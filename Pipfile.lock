@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "c1b44ba4567b6a92eab4a7ed92bdfb610ee66bb77ddfbcded8ed53c47fb9e14c"
+            "sha256": "64866f3bc069058799273cdb70c8044d02c0ff948385a1594d079ddb402b667b"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -90,12 +90,12 @@
         },
         "icalendar": {
             "hashes": [
-                "sha256:f15380927aed4318860e001c03b543c48578c73aec46e2d384c5d0802082b808",
-                "sha256:f95ce4ff8f41d8ad9ca253a676ef40c672abd3774458d197c215055a0d805cc4"
+                "sha256:816a74360ad679c93d2c1db00a44d30cef490f4c3d8d62e4d0e40bd5d1cd5082",
+                "sha256:8bc797aab033668a20228951b8106f01cdc5f4ceb44f48df9f3a303c5ad4a278"
             ],
             "index": "pypi",
             "markers": "python_version >= '3.10'",
-            "version": "==7.3.2"
+            "version": "==7.3.3"
         },
         "idna": {
             "hashes": [
