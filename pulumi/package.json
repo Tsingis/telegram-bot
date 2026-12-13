@@ -16,8 +16,8 @@
     "up": "pulumi up"
   },
   "dependencies": {
-    "@pulumi/aws": "^7.55.0",
-    "@pulumi/pulumi": "^3.279.0"
+    "@pulumi/aws": "^7.56.0",
+    "@pulumi/pulumi": "^3.280.0"
   },
   "devDependencies": {
     "prettier": "^3.10.2",
