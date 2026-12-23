@@ -20,7 +20,7 @@
     "@pulumi/pulumi": "^3.280.0"
   },
   "devDependencies": {
-    "prettier": "^3.10.2",
+    "prettier": "^3.10.3",
     "typescript": "^6.0.3"
   },
   "overrides": {
