@@ -29,7 +29,7 @@ class FormulaStandings(FormulaBase):
                 logger.info(f"Driver standings table not found for year {self.date.year}")
                 return
 
-            rows = table.xpath(".//tr[position() > 1]")  # exclude header
+            rows = table.xpath(".//tr[position() > 0]")  # exclude header
             standings = []
             for row in rows:
                 cells = [td.xpath("string()").get().strip() for td in row.xpath(".//td")]
@@ -65,7 +65,7 @@ class FormulaStandings(FormulaBase):
                 logger.info(f"Team standings table not found for year {self.date.year}")
                 return
 
-            rows = table.xpath(".//tr[position() > 1]")  # exclude header
+            rows = table.xpath(".//tr[position() > 0]")  # exclude header
             standings = []
             for row in rows:
                 cells = row.xpath(".//td/text()").getall()

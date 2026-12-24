@@ -42,7 +42,7 @@ class FormulaResults(FormulaBase):
                 logger.info(f"Results table not found for year {self.date.year}")
                 return
 
-            rows = table.xpath(".//tr[position() > 1 and position() < last()]")
+            rows = table.xpath(".//tr[position() > 0 and position() < last()]")
             results = []
             for row in rows:
                 cells = [td.xpath("string()").get().strip() for td in row.xpath(".//td")]
