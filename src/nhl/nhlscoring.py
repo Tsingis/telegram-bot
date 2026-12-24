@@ -21,12 +21,11 @@ class NHLScoring(NHLBase):
             {"property": "assists", "direction": "DESC"},
             {"property": "playerId", "direction": "ASC"},
         ]
-        exp = f"""gameTypeId=2 and seasonId<={self.season} and seasonId>={self.season}"""
-        exp += self._create_filter(sanitized_filter) or ""
+        exp = self._create_cayenne_exp(sanitized_filter)
         params = {
             "isAggregate": "false",
             "isGame": "false",
-            "sort": json.dumps(sort),
+            "sort": json.dumps(sort, separators=(",", ":")),
             "start": 0,
             "limit": 100,
             "factCayenneExp": "gamesPlayed>=1",
@@ -96,9 +95,20 @@ class NHLScoring(NHLBase):
         if filter is not None:
             franchises = self._get_franchises()
             if filter.upper() in franchises:
-                return f"""and franchiseId=\"{franchises[filter.upper()]}\""""
-            else:
-                return f"""and nationalityCode=\"{filter.upper()}\""""
+                return "franchiseId", f"franchiseId={franchises[filter.upper()]}"
+            return "nationalityCode", f'nationalityCode="{filter.upper()}"'
+
+    def _create_cayenne_exp(self, filter):
+        clauses = [
+            ("gameTypeId", "gameTypeId=2"),
+            ("seasonId", f"seasonId<={self.season}"),
+            ("seasonId", f"seasonId>={self.season}"),
+        ]
+        filter_clause = self._create_filter(filter)
+        if filter_clause:
+            clauses.append(filter_clause)
+        clauses.sort(key=lambda clause: clause[0])
+        return " and ".join(expression for _, expression in clauses)
 
     def _get_franchises(self):
         url = f"{self.api_base_url}/franchise"
