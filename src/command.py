@@ -17,7 +17,6 @@ class Command:
     F1_STANDINGS_CMD = "/f1standings"
     F1_RESULTS_CMD = "/f1results"
     NHL_SCORING_CMD = "/nhlscoring"
-    NHL_CONTRACT_CMD = "/nhlcontract"
 
     def __init__(self, text):
         self.text = text if text is not None else ""
@@ -36,8 +35,6 @@ class Command:
             return self._formula_results()
         if self.text.startswith(self.NHL_SCORING_CMD):
             return self._nhl_scoring()
-        if self.text.startswith(self.NHL_CONTRACT_CMD):
-            return self._nhl_contract()
         return None
 
     # Available bot commands
@@ -49,7 +46,6 @@ class Command:
             self.F1_STANDINGS_CMD,
             self.F1_RESULTS_CMD,
             self.NHL_SCORING_CMD + " <amount> and/or <nationality>",
-            self.NHL_CONTRACT_CMD + " <player name>",
         ]
         header = format_as_header("Available commands:")
         text = header + "\n" + escape_special_chars("\n".join(cmds))
@@ -125,17 +121,6 @@ class Command:
             text = nhl_scoring.format(data)
             return Response(text=text)
         return Response(text="No scoring leaders available")
-
-    def _nhl_contract(self):
-        from .nhl.nhlcontract import NHLContract
-
-        nhl_contract = NHLContract()
-        player_name = self.text.split(self.NHL_CONTRACT_CMD)[-1].strip().lower()
-        data = nhl_contract.get(player_name)
-        if data is not None:
-            text = nhl_contract.format(player_name, data)
-            return Response(text=text)
-        return Response(text="No contract available")
 
 
 class ResponseType(Enum):

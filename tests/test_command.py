@@ -15,8 +15,6 @@ class TestCommand(unittest.TestCase):
         "/nhlscoring",
         "/nhlscoring TBL",
         "/nhlscoring 15 FIN",
-        "/nhlcontract connor mcdavid",
-        "/nhlcontract andrei vasilevskiy",
     )
     def test_valid_command(self, text, print_response=True):
         cmd = Command(text)

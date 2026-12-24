@@ -13,7 +13,6 @@
 **NHL** (partially lost features due to completely new API)
 
 - NHL regular season scoring leaders (by team or nationality)
-- NHL player contract (by name)
 
 **Other**
 
