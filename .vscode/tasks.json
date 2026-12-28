@@ -32,7 +32,7 @@
         {
             "label": "vulnerable",
             "type": "shell",
-            "command": "pipenv run pip-audit",
+            "command": "pipenv audit",
             "problemMatcher": "$msCompile",
             "group": "build"
         },
