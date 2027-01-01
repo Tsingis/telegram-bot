@@ -29,7 +29,7 @@ async def webhook_async(event, context):
                 cmd = Command(text)
                 res = cmd.response
                 if res is not None:
-                    logger.info(f"Command received: {text}")
+                    logger.info("Command received: %s", text)
                     if res.type == ResponseType.TEXT:
                         await bot.send_text(res.text)
                     else:

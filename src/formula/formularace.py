@@ -39,7 +39,7 @@ class FormulaRace(FormulaBase):
             )
             return race
         except Exception:
-            logger.exception(f"Error getting upcoming race for year {self.date.year}")
+            logger.exception("Error getting upcoming race for year %s", self.date.year)
 
     def format(self, data):
         header = "Upcoming race:"
@@ -98,15 +98,15 @@ class FormulaRace(FormulaBase):
             calendar = Calendar.from_ical(res.content)
             events = [self._event_to_dict(event) for event in calendar.walk("VEVENT")]
             if not events:
-                logger.info(f"No events available for year {self.date.year}")
+                logger.info("No events available for year %s", self.date.year)
                 return
             race_weekends = self._events_to_race_weekends(events)
             if not race_weekends:
-                logger.info(f"No race weekends available for year {self.date.year}")
+                logger.info("No race weekends available for year %s", self.date.year)
                 return
             return race_weekends
         except Exception:
-            logger.exception(f"Error getting calendar data with url {self.calendar}")
+            logger.exception("Error getting calendar data with url %s", self.calendar)
 
     def _events_to_race_weekends(self, events):
         """

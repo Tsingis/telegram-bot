@@ -24,13 +24,13 @@ class FormulaResults(FormulaBase):
             races_table = selector.xpath("//div[@id='results-table']//table")
 
             if not races_table:
-                logger.info(f"Races table not found for year {self.date.year}")
+                logger.info("Races table not found for year %s", self.date.year)
                 return
 
             race_links = races_table.xpath(".//a[@href]/@href").getall()
 
             if not race_links:
-                logger.info(f"No past races found for year {self.date.year}")
+                logger.info("No past races found for year %s", self.date.year)
                 return
 
             results_url = self.base_url + race_links[-1]
@@ -39,7 +39,7 @@ class FormulaResults(FormulaBase):
             table = selector.xpath("//div[@id='results-table']//table")
 
             if not table:
-                logger.info(f"Results table not found for year {self.date.year}")
+                logger.info("Results table not found for year %s", self.date.year)
                 return
 
             rows = table.xpath(".//tr[position() > 0 and position() < last()]")
@@ -63,7 +63,7 @@ class FormulaResults(FormulaBase):
             }
 
         except Exception:
-            logger.exception(f"Error getting race results for year {self.date.year}")
+            logger.exception("Error getting race results for year %s", self.date.year)
 
     def format(self, data):
         url = data["url"]

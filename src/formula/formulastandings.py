@@ -26,7 +26,7 @@ class FormulaStandings(FormulaBase):
             table = selector.xpath("//div[@id='results-table']//table")
 
             if not table:
-                logger.info(f"Driver standings table not found for year {self.date.year}")
+                logger.info("Driver standings table not found for year %s", self.date.year)
                 return
 
             rows = table.xpath(".//tr[position() > 0]")  # exclude header
@@ -50,7 +50,7 @@ class FormulaStandings(FormulaBase):
                 "driverUrl": url,
             }
         except Exception:
-            logger.exception(f"Error getting driver standings for year {self.date.year}")
+            logger.exception("Error getting driver standings for year %s", self.date.year)
 
     def get_team_standings(self, amount=5):
         """
@@ -62,7 +62,7 @@ class FormulaStandings(FormulaBase):
             table = selector.xpath("//div[@id='results-table']//table")
 
             if not table:
-                logger.info(f"Team standings table not found for year {self.date.year}")
+                logger.info("Team standings table not found for year %s", self.date.year)
                 return
 
             rows = table.xpath(".//tr[position() > 0]")  # exclude header
@@ -87,7 +87,7 @@ class FormulaStandings(FormulaBase):
                 "teamUrl": url,
             }
         except Exception:
-            logger.exception(f"Error getting team standings {self.date.year}")
+            logger.exception("Error getting team standings %s", self.date.year)
 
     def format(self, data):
         for standing in data["teamStandings"]:
