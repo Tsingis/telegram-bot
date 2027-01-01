@@ -1,12 +1,14 @@
 import unittest
 from datetime import datetime
-from ddt import ddt, data, unpack
+
+from ddt import data, ddt, unpack
+
 from src.common.utils import (
+    convert_timezone,
+    datetime_to_text,
     find_first_integer,
     find_first_word,
-    convert_timezone,
     text_to_datetime,
-    datetime_to_text,
 )
 
 

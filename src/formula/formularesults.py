@@ -1,11 +1,11 @@
-from .formulabase import FormulaBase
 from ..common.logger import logging
 from ..common.utils import (
-    format_as_monospace,
     format_as_header,
+    format_as_monospace,
     format_as_url,
     set_selector,
 )
+from .formulabase import FormulaBase
 
 logger = logging.getLogger(__name__)
 

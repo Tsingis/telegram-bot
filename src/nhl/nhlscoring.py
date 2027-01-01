@@ -1,7 +1,9 @@
 import json
-from src.common.utils import format_as_monospace, format_as_header, format_as_url, get
-from .nhlbase import NHLBase
+
+from src.common.utils import format_as_header, format_as_monospace, format_as_url, get
+
 from ..common.logger import logging
+from .nhlbase import NHLBase
 
 logger = logging.getLogger(__name__)
 

@@ -2,19 +2,21 @@ import re
 import unicodedata
 from datetime import datetime
 from zoneinfo import ZoneInfo
+
 from icalendar import Calendar
-from .formulabase import FormulaBase
+
 from ..common.logger import logging
 from ..common.utils import (
-    format_as_monospace,
+    datetime_to_text,
     format_as_header,
+    format_as_monospace,
     format_as_url,
     get,
-    datetime_to_text,
     remove_texts,
     set_selector,
     text_to_datetime,
 )
+from .formulabase import FormulaBase
 
 logger = logging.getLogger(__name__)
 
