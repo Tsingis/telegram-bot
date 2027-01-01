@@ -37,8 +37,8 @@ class Command:
             return self._nhl_scoring()
         return None
 
-    # Available bot commands
     def _available_commands(self):
+        """Return the available bot commands."""
         cmds = [
             # self.IMAGE_SEARCH_CMD + " <keyword>",
             self.WEATHER_SEARCH_CMD + " <location>",
@@ -51,8 +51,8 @@ class Command:
         text = header + "\n" + escape_special_chars("\n".join(cmds))
         return Response(text=text)
 
-    # Weather info by location
     def _search_weather(self):
+        """Return weather information for the requested location."""
         from .other.weathersearch import WeatherSearch
 
         weather_search = WeatherSearch()
@@ -65,8 +65,8 @@ class Command:
                 return Response(text=text, image=icon, type=ResponseType.IMAGE)
         return Response(text="No weather data available")
 
-    # F1 upcoming race
     def _formula_race(self):
+        """Return information about the upcoming F1 race."""
         from .formula.formularace import FormulaRace
 
         formula_race = FormulaRace()
@@ -79,8 +79,8 @@ class Command:
             return Response(text=text)
         return Response(text="No race info available")
 
-    # F1 standings
     def _formula_standings(self):
+        """Return the current F1 standings."""
         from .formula.formulastandings import FormulaStandings
 
         formula_standings = FormulaStandings()
@@ -97,8 +97,8 @@ class Command:
             return Response(text=text)
         return Response(text="No standings available")
 
-    # F1 latest race results
     def _formula_results(self):
+        """Return the latest F1 race results."""
         from .formula.formularesults import FormulaResults
 
         formula_results = FormulaResults()

@@ -13,8 +13,8 @@ class WeatherSearch:
     def __init__(self):
         pass
 
-    # Get specific weather data for given location
     def get_info(self, location):
+        """Get specific weather data for the given location."""
         try:
             coords = self._get_coords(location)
             if coords is None:
@@ -68,15 +68,15 @@ class WeatherSearch:
         )
         return format_as_header(header) + "\n" + format_as_monospace(body)
 
-    # Get icon for weather
     def get_icon_url(self, data):
+        """Get the icon URL for the weather data."""
         try:
             return f"""https://openweathermap.org/img/wn/{data["icon"]}@4x.png"""
         except Exception:
             logger.exception(f"Error getting weather icon for data {data}")
 
-    # Get coordinates for given location
     def _get_coords(self, location):
+        """Get coordinates for the given location."""
         try:
             url = "https://maps.googleapis.com/maps/api/geocode/json"
             params = {
