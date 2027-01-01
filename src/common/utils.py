@@ -1,8 +1,9 @@
-import httpx
 import re
 from datetime import datetime
-from zoneinfo import ZoneInfo
 from http import HTTPStatus
+from zoneinfo import ZoneInfo
+
+import httpx
 from parsel import Selector
 
 

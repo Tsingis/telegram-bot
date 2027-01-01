@@ -1,6 +1,8 @@
 import unittest
 from io import BytesIO
-from ddt import ddt, data
+
+from ddt import data, ddt
+
 from src.command import Command
 
 

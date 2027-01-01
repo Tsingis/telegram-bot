@@ -1,10 +1,11 @@
 from enum import Enum
+
 from .common.logger import logging
 from .common.utils import (
+    escape_special_chars,
     find_first_integer,
     find_first_word,
     format_as_header,
-    escape_special_chars,
 )
 
 logger = logging.getLogger(__name__)

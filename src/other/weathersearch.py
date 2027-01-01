@@ -1,6 +1,7 @@
 import os
+
 from ..common.logger import logging
-from ..common.utils import get, format_as_header, format_as_monospace
+from ..common.utils import format_as_header, format_as_monospace, get
 
 logger = logging.getLogger(__name__)
 
